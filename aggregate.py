@@ -1,3 +1,19 @@
+# Self Assessment Questions
+# Q1: Q1, Q2 and Q4 pass the 10-second test. The top region is the only colored bar, the
+# average line on Q2 shows which months are above normal, and Q4 is sorted with the numbers
+# on the bars. Q3 is the weakest: almost every order falls in one tall bar, so someone new
+# might miss that the data is skewed. The mean and median lines help, but a title that
+# states the finding, like "Most orders are small; a few big ones pull the mean up", would
+# make it clearer.
+# Q2: South drove $610,186 in revenue in 2025, which is 29% above the average of the four
+# named regions ($474,613). December was the peak month at $200,429, which is 25.9% above
+# the monthly average of $159,228. The median order is $145 while the mean is $413, almost 3
+# times higher, because a few very large orders skew the distribution to the right.
+# Q3: The hardest part was the decisions carried over from Lab 14. The "Unknown" region
+# shows up as its own bar, and 65 orders with no usable date are left out of the monthly
+# chart, so I had to decide how to show them and explain it. For the capstone I want to
+# decide how to handle missing values before I start making charts, not after.
+
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
