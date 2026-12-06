@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 from matplotlib.ticker import StrMethodFormatter
 
 df = pd.read_csv('data/clean_sales.csv', parse_dates=['order_date'])
@@ -63,8 +64,14 @@ mean_order = df['revenue'].mean()
 print(f"Median order: ${median_order:,.2f}")
 print(f"Mean order: ${mean_order:,.2f}")
 
+# Exercise 5: this chart started as matplotlib, ax.hist(df['revenue'], bins=20), and
+# I replaced it with the Seaborn version below.
+# Difference: sns.histplot takes the DataFrame and the column name instead of a Series, and
+# it styles the bars for me (lighter fill with outlines) with no extra code. It also has a
+# kde=True option for a smooth curve, but I left it off: on data this skewed the curve
+# peaked near 7,000 on a "Number of Orders" axis when there are only about 4,700 orders.
 fig, ax = plt.subplots(figsize=(9, 5))
-ax.hist(df['revenue'], bins=20, color='#1f77b4', edgecolor='white')
+sns.histplot(data=df, x='revenue', bins=20, color='#1f77b4', ax=ax)
 ax.axvline(median_order, color='#2ca02c', linestyle='--', label=f"Median (${median_order:,.0f})")
 ax.axvline(mean_order, color='#d62728', linestyle='--', label=f"Mean (${mean_order:,.0f})")
 ax.set_title('Distribution of Order Size (Revenue per Order)')
