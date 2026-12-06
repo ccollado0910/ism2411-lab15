@@ -5,7 +5,10 @@ from matplotlib.ticker import StrMethodFormatter
 
 df = pd.read_csv('data/clean_sales.csv', parse_dates=['order_date'])
 
-# --- Exercise 1 ---
+# ==========================================================================
+# Q1: Revenue by Region (Exercise 1)
+# Business question: Which region brings in the most revenue?
+# ==========================================================================
 by_region = df.groupby('region')['revenue'].sum().reset_index()
 by_region = by_region.sort_values('revenue', ascending=False)
 print(by_region)
@@ -31,7 +34,10 @@ above = (top['revenue'] - named['revenue'].mean()) / named['revenue'].mean() * 1
 print(f"{top['region']} is the top region with ${top['revenue']:,.2f} in revenue, {above:.0f}% above the average of the four named regions.")
 # South is the top region with $610,185.68 in revenue, 29% above the average of the four named regions.
 
-# --- Exercise 2 ---
+# ==========================================================================
+# Q2: Monthly Revenue Trend (Exercise 2)
+# Business question: Which months are busiest, so we can plan inventory and staff?
+# ==========================================================================
 df['month'] = df['order_date'].dt.month
 by_month = df.groupby('month')['revenue'].sum()
 print(by_month)
@@ -58,7 +64,11 @@ peak_name = pd.Timestamp(2025, peak, 1).strftime('%B')
 print(f"{peak_name} is the peak month with ${by_month.max():,.2f}, {peak_above:.1f}% above the monthly average.")
 # December is the peak month with $200,429.03 in revenue, 25.9% above the monthly average of $159,228.
 
-# --- Exercise 3 ---
+# ==========================================================================
+# Q3: Order Size Distribution (Exercises 3 and 5)
+# Business question: What does a typical order look like, and should we report
+# the mean or the median order size?
+# ==========================================================================
 median_order = df['revenue'].median()
 mean_order = df['revenue'].mean()
 print(f"Median order: ${median_order:,.2f}")
@@ -86,9 +96,11 @@ plt.close(fig)
 # the mean ($413) almost three times higher than the median ($145), so an analyst should
 # use the median to describe a typical order and the mean only for total-revenue math.
 
-# --- Exercise 4 ---
-# Business question: Which product categories bring in the most revenue, and is that
-# from selling a lot of orders or from selling expensive items?
+# ==========================================================================
+# Q4: Revenue by Product Category (Exercise 4, my own question)
+# Business question: Which product categories bring in the most revenue, and is
+# that from selling a lot of orders or from selling expensive items?
+# ==========================================================================
 # Chart type: a horizontal bar chart, because I'm comparing one number across 8 categories
 # with long names, and sorting the bars makes the ranking easy to read. The order count
 # on each bar shows whether the revenue comes from volume or from price.
@@ -115,7 +127,10 @@ print(f"{top_cat} brings in ${by_category['revenue'].iloc[-1]:,.2f} ({share:.0f}
 # Electronics brings in $627,982.77, 32% of all revenue, from only 577 orders, while Office
 # Supplies has the most orders (914) but only $125,652.81. Price matters more than volume here.
 
-# --- Exercise 6 ---
+# ==========================================================================
+# Region Summary (Exercise 6)
+# Business question: Does the top region win on number of orders or on order size?
+# ==========================================================================
 region_summary = df.groupby('region').agg(
     total_revenue=('revenue', 'sum'),
     order_count=('revenue', 'count'),
