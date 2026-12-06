@@ -114,3 +114,13 @@ share = by_category['revenue'].iloc[-1] / by_category['revenue'].sum() * 100
 print(f"{top_cat} brings in ${by_category['revenue'].iloc[-1]:,.2f} ({share:.0f}% of revenue) from only {by_category['orders'].iloc[-1]} orders.")
 # Electronics brings in $627,982.77, 32% of all revenue, from only 577 orders, while Office
 # Supplies has the most orders (914) but only $125,652.81. Price matters more than volume here.
+
+# --- Exercise 6 ---
+region_summary = df.groupby('region').agg(
+    total_revenue=('revenue', 'sum'),
+    order_count=('revenue', 'count'),
+)
+region_summary['avg_order_value'] = region_summary['total_revenue'] / region_summary['order_count']
+print(region_summary.sort_values('total_revenue', ascending=False))
+# South has the most orders (1,465). North has the highest average order value ($459.07),
+# even though South has more total revenue. South wins on volume, North on order size.
