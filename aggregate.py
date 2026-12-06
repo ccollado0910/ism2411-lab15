@@ -56,3 +56,54 @@ peak_above = (by_month.max() - by_month.mean()) / by_month.mean() * 100
 peak_name = pd.Timestamp(2025, peak, 1).strftime('%B')
 print(f"{peak_name} is the peak month with ${by_month.max():,.2f}, {peak_above:.1f}% above the monthly average.")
 # December is the peak month with $200,429.03 in revenue, 25.9% above the monthly average of $159,228.
+
+# --- Exercise 3 ---
+median_order = df['revenue'].median()
+mean_order = df['revenue'].mean()
+print(f"Median order: ${median_order:,.2f}")
+print(f"Mean order: ${mean_order:,.2f}")
+
+fig, ax = plt.subplots(figsize=(9, 5))
+ax.hist(df['revenue'], bins=20, color='#1f77b4', edgecolor='white')
+ax.axvline(median_order, color='#2ca02c', linestyle='--', label=f"Median (${median_order:,.0f})")
+ax.axvline(mean_order, color='#d62728', linestyle='--', label=f"Mean (${mean_order:,.0f})")
+ax.set_title('Distribution of Order Size (Revenue per Order)')
+ax.set_xlabel('Revenue per Order')
+ax.set_ylabel('Number of Orders')
+ax.xaxis.set_major_formatter(StrMethodFormatter('${x:,.0f}'))
+ax.legend()
+fig.tight_layout()
+fig.savefig('charts/q3_order_distribution.png', dpi=150)
+plt.close(fig)
+# The distribution is right-skewed: most orders are small, but a few very large ones pull
+# the mean ($413) almost three times higher than the median ($145), so an analyst should
+# use the median to describe a typical order and the mean only for total-revenue math.
+
+# --- Exercise 4 ---
+# Business question: Which product categories bring in the most revenue, and is that
+# from selling a lot of orders or from selling expensive items?
+# Chart type: a horizontal bar chart, because I'm comparing one number across 8 categories
+# with long names, and sorting the bars makes the ranking easy to read. The order count
+# on each bar shows whether the revenue comes from volume or from price.
+by_category = df.groupby('product_category').agg(
+    revenue=('revenue', 'sum'),
+    orders=('revenue', 'count'),
+).sort_values('revenue')
+
+fig, ax = plt.subplots(figsize=(9, 5))
+bars = ax.barh(by_category.index, by_category['revenue'], color='#1f77b4')
+ax.bar_label(bars, labels=[f"${r:,.0f}  ({o} orders)" for r, o in zip(by_category['revenue'], by_category['orders'])], padding=3)
+ax.set_title('Revenue by Product Category, 2025')
+ax.set_xlabel('Total Revenue')
+ax.set_ylabel('Product Category')
+ax.xaxis.set_major_formatter(StrMethodFormatter('${x:,.0f}'))
+ax.set_xlim(0, by_category['revenue'].max() * 1.35)
+fig.tight_layout()
+fig.savefig('charts/q4_custom.png', dpi=150)
+plt.close(fig)
+
+top_cat = by_category.index[-1]
+share = by_category['revenue'].iloc[-1] / by_category['revenue'].sum() * 100
+print(f"{top_cat} brings in ${by_category['revenue'].iloc[-1]:,.2f} ({share:.0f}% of revenue) from only {by_category['orders'].iloc[-1]} orders.")
+# Electronics brings in $627,982.77, 32% of all revenue, from only 577 orders, while Office
+# Supplies has the most orders (914) but only $125,652.81. Price matters more than volume here.
